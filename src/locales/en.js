@@ -28,9 +28,7 @@ const en = {
       "A Congolese multi-service company specializing in construction, logistics, drilling, information technology, and a wide range of services supporting sustainable development.",
 
     coordinates: "Contact Details",
-    address:
-      "5 Lumumba Avenue, Lumumba District, between Kimbangu and Mayenge Avenues (Landmark: TFM Polyclinic), Lubumbashi, DR Congo.",
-
+    address: "No. 60, Emmanuel Avenue, Golf Maisha, Lubumbashi, Haut-Katanga, DRC.",
     navigation: "Navigation",
     home: "Home",
     about: "About Us",

@@ -28,9 +28,7 @@ const fr = {
       "Entreprise multiservices de droit congolais, experte en construction, logistique, forage, informatique et bien d'autres prestations au service du développement durable.",
 
     coordinates: "Coordonnées",
-    address:
-      "5, Av. Lumumba Q/ Lumumba entre Av. Kimbangu et Mayenge (Réf. Polyclinique TFM), Lubumbashi, RDC.",
-
+    address: "N° 60, avenue Emmanuel, Golf Maisha, Lubumbashi, Haut-Katanga, RDC.",
     navigation: "Navigation",
     home: "Accueil",
     about: "À propos de nous",
