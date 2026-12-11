@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
 export default function Reveal({
   children,
@@ -13,32 +13,40 @@ export default function Reveal({
   className = "",
 }) {
   const elementRef = useRef(null);
-  const [visible, setVisible] = useState(false);
-  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     const element = elementRef.current;
 
     if (!element) return;
 
+    // Active les styles de révélation.
+    element.classList.add("josunico-reveal-ready");
+
+    // Respecte les préférences d'accessibilité.
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    // Affiche directement le contenu si les animations
+    // ne sont pas prises en charge ou sont désactivées.
     if (
       !("IntersectionObserver" in window) ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      reducedMotion
     ) {
-      setVisible(true);
+      element.classList.add("josunico-reveal-visible");
       return;
     }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setVisible(true);
+          element.classList.add("josunico-reveal-visible");
 
           if (once) {
             observer.unobserve(element);
           }
         } else if (!once) {
-          setVisible(false);
+          element.classList.remove("josunico-reveal-visible");
         }
       },
       {
@@ -46,10 +54,11 @@ export default function Reveal({
       }
     );
 
-    setReady(true);
     observer.observe(element);
 
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+    };
   }, [once]);
 
   return (
@@ -57,8 +66,6 @@ export default function Reveal({
       ref={elementRef}
       className={`
         josunico-reveal
-        ${ready ? "josunico-reveal-ready" : ""}
-        ${visible ? "josunico-reveal-visible" : ""}
         ${className}
       `}
       data-direction={direction}

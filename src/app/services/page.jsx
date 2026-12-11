@@ -280,11 +280,16 @@ export default function ServicesPage() {
                 aria-pressed={isSelected} aria-controls="service-detail"
                 className={`group flex min-h-[112px] items-center gap-3 rounded-xl border bg-white p-2 text-left shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B71932] ${isSelected ? "border-[#B71932] ring-1 ring-[#B71932]" : "border-slate-200 hover:border-[#B71932]/50"}`}>
                 <div className="relative h-[92px] w-[105px] shrink-0 overflow-hidden rounded-lg bg-slate-100 sm:w-[100px]">
-                  {service.image.startsWith("/") ? (
-                    <Image src={service.image} alt={service.title} fill sizes="(max-width: 640px) 105px, 100px" className="object-cover transition-transform duration-300 group-hover:scale-105" />
-                  ) : (
-                    <img src={service.image} alt={service.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" />
-                  )}
+                  
+                  <Image
+                    src={service.image}
+                    alt={service.title}
+                    fill
+                    sizes="(max-width: 640px) 105px, 100px"
+                    unoptimized={!service.image.startsWith("/")}
+                    className="object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
+
                 </div>
                 <div className="min-w-0 flex-1">
                   <Icon size={20} strokeWidth={2} className={`mb-2 ${isSelected ? "text-[#B71932]" : "text-[#092D5A]"}`} aria-hidden="true" />
@@ -321,24 +326,19 @@ export default function ServicesPage() {
         >
           <div className="grid lg:grid-cols-[0.95fr_1.3fr]">
             <div data-jos-reveal="up" className="relative min-h-[250px] bg-slate-100 sm:min-h-[320px] lg:min-h-[360px]">
-              {(selectedService.detailImage ?? selectedService.image).startsWith("/") ? (
-                <Image
-                  key={selectedService.id}
-                  src={selectedService.detailImage ?? selectedService.image}
-                  alt={selectedService.title}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 45vw"
-                  className="object-cover"
-                />
-              ) : (
-                <img
-                  key={selectedService.id}
-                  src={selectedService.detailImage ?? selectedService.image}
-                  alt={selectedService.title}
-                  loading="lazy"
-                  className="absolute inset-0 h-full w-full object-cover"
-                />
-              )}
+              
+              <Image
+                key={selectedService.id}
+                src={selectedService.detailImage ?? selectedService.image}
+                alt={selectedService.title}
+                fill
+                sizes="(max-width: 1024px) 100vw, 45vw"
+                unoptimized={
+                  !(selectedService.detailImage ?? selectedService.image).startsWith("/")
+                }
+                className="object-cover"
+              />
+
             </div>
 
             <div data-jos-reveal="up" data-jos-delay="100" className="flex flex-col justify-center p-6 sm:p-9">

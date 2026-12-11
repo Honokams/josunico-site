@@ -94,22 +94,6 @@ export default function ServiceGallery({ service, language }) {
     return () => observer.disconnect();
   }, [service.id, photos.length]);
 
-  // ==========================================
-  // RÉINITIALISER LA GALERIE
-  // ==========================================
-
-  useEffect(() => {
-    if (track.current) {
-      track.current.scrollLeft = 0;
-    }
-
-    if (dialog.current?.open) {
-      dialog.current.close();
-    }
-
-    setIndex(null);
-    setIsTouching(false);
-  }, [service.id]);
 
   // ==========================================
   // DÉFILEMENT CONTINU ET FLUIDE
@@ -232,16 +216,16 @@ export default function ServiceGallery({ service, language }) {
   }
 
   useEffect(() => {
-    if (index === null) return;
+  if (index === null) return;
 
-    const oldOverflow = document.body.style.overflow;
+  const oldOverflow = document.body.style.overflow;
 
-    document.body.style.overflow = "hidden";
+  document.body.style.overflow = "hidden";
 
-    return () => {
-      document.body.style.overflow = oldOverflow;
-    };
-  }, [index === null]);
+  return () => {
+    document.body.style.overflow = oldOverflow;
+  };
+}, [index]);
 
   function label(i) {
     return `${service.title} — Photo ${i + 1}`;
