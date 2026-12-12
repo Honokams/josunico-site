@@ -160,7 +160,7 @@ const fr = {
       "Jeune entreprise dynamique et innovante, JOSUNICO place le professionnalisme, l'éthique du travail et la satisfaction de ses clients au cœur de son approche.",
 
     headOffice: "Siège social",
-    address : "5, avenue Lumumba, quartier Lumumba Entre les avenues Kimbangu et MayengeRéf. Polyclinique TFM Lubumbashi, Haut-Katanga — RDC",
+    address : "N° 60, avenue Emmanuel, Golf Maisha, Lubumbashi, Haut-Katanga, RDC.",
     discoverServices: "Découvrir nos services",
     constructionAlt: "Illustration d'un chantier de génie civil",
     multisectorTitle: "Une expertise multisectorielle",
