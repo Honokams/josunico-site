@@ -160,8 +160,7 @@ const en = {
       "As a young, dynamic, and innovative company, JOSUNICO places professionalism, work ethics, and customer satisfaction at the heart of its approach.",
 
     headOffice: "Head Office",
-    address:
-      "5 Lumumba Avenue, Lumumba District, between Kimbangu and Mayenge Avenues, Lubumbashi, Haut-Katanga, DR Congo.",
+    address: "5 Lumumba Avenue, Lumumba District Between Kimbangu and Mayenge Avenues Landmark: TFM Polyclinic Lubumbashi, Haut-Katanga — DR Congo",
     discoverServices: "Explore Our Services",
     constructionAlt: "Illustration of a civil engineering construction site",
     multisectorTitle: "Multi-Sector Expertise",
