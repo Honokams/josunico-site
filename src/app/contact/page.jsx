@@ -16,11 +16,9 @@ import {
   Building2,
 } from "lucide-react";
 
-// Identifiants stables utilisés dans les liens depuis la page Services.
-const serviceIds = [
-  "aqua-life", "assainissement", "personnel", "genie-civil",
-  "forage-minier", "forage-eau", "logistique", "informatique", "fournitures",
-];
+// Adresse utilisée pour la carte et le lien Google Maps.
+const businessAddressQuery =
+  "60 Avenue Emmanuel, Golf Maisha, Lubumbashi, Haut-Katanga, Democratic Republic of the Congo";
 
 const initialForm = {
   name: "",
@@ -42,8 +40,9 @@ export default function ContactPage() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const service = params.get("service");
-    if (!serviceIds.includes(service)) return;
+    if (!service) return;
 
+    // Les clés du dictionnaire couvrent les services principaux et complémentaires.
     const serviceName = tr.serviceNames[service];
     if (!serviceName) return;
     const subject = `${tr.quoteSubject} — ${serviceName}`;
@@ -418,7 +417,7 @@ export default function ContactPage() {
       <div className="absolute inset-0 origin-center transition-transform duration-700 ease-out group-hover:scale-[1.035] motion-reduce:transform-none">
         <iframe
           title={tr.mapTitle}
-          src="https://www.google.com/maps?q=5%20Avenue%20Lumumba%20Lubumbashi%20RDC&output=embed"
+          src={`https://www.google.com/maps?q=${encodeURIComponent(businessAddressQuery)}&output=embed`}
           width="100%"
           height="100%"
           loading="lazy"
@@ -444,7 +443,7 @@ export default function ContactPage() {
     {/* Lien vers Google Maps */}
     <div className="px-4 py-3">
       <a
-        href="https://www.google.com/maps/search/?api=1&query=5%20Avenue%20Lumumba%20Lubumbashi%20RDC"
+        href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(businessAddressQuery)}`}
         target="_blank"
         rel="noopener noreferrer"
         className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#A71930] transition hover:gap-2.5 hover:text-[#891528]"

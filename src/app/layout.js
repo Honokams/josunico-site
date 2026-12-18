@@ -11,9 +11,64 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import { LanguageProvider } from "@/context/LanguageContext";
 
 export const metadata = {
-  title: "JOSUNICO | Bâtir, Accompagner et Innover",
+  metadataBase: new URL("https://josunico.com"),
+  title: {
+    default: "JOSUNICO | Bâtir, Accompagner et Innover",
+    template: "%s | JOSUNICO",
+  },
   description:
-    "JOSUNICO - Jospie Universal Investments in Congo SARL",
+    "JOSUNICO SARL est une entreprise multiservices basée à Lubumbashi, en République démocratique du Congo. Construction, génie civil, forage, logistique, informatique et fournitures professionnelles.",
+  applicationName: "JOSUNICO",
+  authors: [{ name: "JOSUNICO SARL" }],
+  creator: "JOSUNICO SARL",
+  publisher: "JOSUNICO SARL",
+  keywords: [
+    "JOSUNICO",
+    "entreprise multiservices",
+    "Lubumbashi",
+    "RDC",
+    "génie civil",
+    "construction",
+    "forage",
+    "logistique",
+    "support informatique",
+    "fournitures professionnelles",
+  ],
+  openGraph: {
+    type: "website",
+    locale: "fr_CD",
+    siteName: "JOSUNICO",
+    title: "JOSUNICO | Bâtir, Accompagner et Innover",
+    description:
+      "Entreprise multiservices basée à Lubumbashi, en RDC, au service des projets de construction, d'ingénierie, de logistique, de technologie et d'approvisionnement.",
+    url: "https://josunico.com",
+    images: [
+      {
+        url: "/images/hero/josunico-hero.png",
+        width: 1774,
+        height: 887,
+        alt: "JOSUNICO — Bâtir, Accompagner et Innover",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "JOSUNICO | Bâtir, Accompagner et Innover",
+    description:
+      "Entreprise multiservices basée à Lubumbashi, en République démocratique du Congo.",
+    images: ["/images/hero/josunico-hero.png"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
 };
 
 export default function RootLayout({ children }) {
